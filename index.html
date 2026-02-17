@@ -228,11 +228,10 @@ footer{border-top:1px solid var(--brd);padding:50px 40px}
   .sp-title{font-size:clamp(32px,8vw,48px)}
   .sp-ghost{font-size:clamp(80px,20vw,140px)}
 
-  /* Horizontal scroll — swipeable cards on mobile */
-  .hscroll{height:auto}
-  .hscroll-pin{position:relative;height:auto;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:60px 0;scroll-snap-type:x mandatory;scrollbar-width:none;display:flex;align-items:center}
-  .hscroll-pin::-webkit-scrollbar{display:none}
-  .hscroll-track{display:flex;flex-direction:row;gap:14px;padding:0 16px;width:max-content;transform:none!important}
+  /* Horizontal scroll — scroll-linked sideways on mobile too */
+  .hscroll{height:300vh}
+  .hscroll-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+  .hscroll-track{display:flex;flex-direction:row;gap:14px;padding:0 16px;will-change:transform}
   .hcard{min-width:280px;max-width:80vw;scroll-snap-align:center;padding:28px}
   .hcard-num{font-size:70px}
   .hcard h3{font-size:20px}
@@ -614,17 +613,15 @@ addEventListener('scroll',()=>{
   }
 });
 
-/* ===== HORIZONTAL SCROLL (Desktop only) ===== */
+/* ===== HORIZONTAL SCROLL (All devices) ===== */
 const hsSec=document.querySelector('.hscroll');
 const hsTrack=document.getElementById('hsTrack');
-if(!isMobile){
-  addEventListener('scroll',()=>{
-    const rect=hsSec.getBoundingClientRect();
-    const progress=Math.max(0,Math.min(1,-rect.top/(rect.height-innerHeight)));
-    const totalW=hsTrack.scrollWidth-innerWidth+100;
-    hsTrack.style.transform=`translateX(${-progress*totalW}px)`;
-  });
-}
+addEventListener('scroll',()=>{
+  const rect=hsSec.getBoundingClientRect();
+  const progress=Math.max(0,Math.min(1,-rect.top/(rect.height-innerHeight)));
+  const totalW=hsTrack.scrollWidth-innerWidth+100;
+  hsTrack.style.transform=`translateX(${-progress*totalW}px)`;
+});
 
 /* ===== 3D TILT CARDS (Desktop only) ===== */
 if(!isMobile){
